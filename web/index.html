@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANCast 投屏</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>LANCast 投屏</h1>
+    <p class="subtitle">浏览器投屏到电视 · 无需安装任何软件</p>
+
+    <div id="certNotice" class="notice warn hidden"></div>
+
+    <div class="panel" id="connectPanel">
+      <h2>连接电视</h2>
+      <div class="row">
+        <input id="nickname" type="text" placeholder="我的备注名（例如：张老师）" maxlength="24">
+        <button id="connectBtn" class="btn">连接</button>
+      </div>
+    </div>
+
+    <div id="mainPanel" class="hidden">
+      <div class="panel">
+        <div class="mb"><span id="roleBadge" class="badge idle">未连接</span></div>
+        <button id="castBtn" class="btn primary block hidden">开始投屏</button>
+        <div id="waitingPanel" class="hidden">
+          <p>已请求投屏，正在等待当前占用者的回应…</p>
+          <button id="cancelBtn" class="btn ghost block mt">取消请求</button>
+        </div>
+        <button id="stopBtn" class="btn danger block hidden">停止投屏</button>
+        <div id="streamingMsg" class="small muted mt hidden">正在投屏中。投屏期间您仍可正常使用电脑。</div>
+      </div>
+
+      <div id="noticeArea"></div>
+
+      <div class="panel hidden" id="ownerPanel">
+        <h2 id="ownerTitle">请求投屏的电脑</h2>
+        <div id="queueList"></div>
+        <div class="mt">
+          <button id="acceptBtn" class="btn primary" disabled>同意接管</button>
+          <button id="rejectBtn" class="btn danger" disabled>全部拒绝</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/queue-ui.js"></script>
+  </div>
+</body>
+</html>

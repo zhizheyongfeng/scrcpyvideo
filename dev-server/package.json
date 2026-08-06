@@ -1,0 +1,13 @@
+{
+  "name": "lancast-dev-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Development HTTPS + WebSocket signaling server for LANCast (mirrors the Android TV app's logic)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.17.0"
+  }
+}

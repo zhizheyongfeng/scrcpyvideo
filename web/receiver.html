@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LANCast 接收端（开发用）</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { display: block; padding: 16px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .video-wrap { background: #000; border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; position: relative; }
+    video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .side { margin-top: 12px; display: flex; gap: 24px; }
+    .side div { flex: 1; background: var(--panel); border: 1px solid var(--panel-2); border-radius: 10px; padding: 12px; }
+    .side h3 { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    #status.ok { color: var(--green); }
+    #status.err { color: var(--red); }
+    #status.muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width: 900px;">
+    <div class="topbar">
+      <h1>LANCast 接收端</h1>
+      <span id="status" class="small">连接中…</span>
+    </div>
+    <div class="video-wrap"><video id="video" autoplay playsinline></video></div>
+    <div class="side">
+      <div><h3>当前占用者</h3><div id="owner" class="muted">-</div></div>
+      <div><h3>排队请求</h3><div id="queue" class="small"></div></div>
+    </div>
+    <p class="small muted mt">这是开发环境的接收端页面（模拟电视）。实际使用时，电视上运行的是安卓应用，本页面仅用于开发联调。</p>
+  </div>
+  <script type="module" src="/js/receiver.js"></script>
+</body>
+</html>
